@@ -20,9 +20,7 @@ WORKDIR /usr/app
 # Leverage a cache mount to /root/.npm to speed up subsequent builds.
 # Leverage a bind mounts to package.json and package-lock.json to avoid having to copy them into
 # into this layer.
-RUN npm install --save-dev hardhat
-RUN npm install --save-dev @nomicfoundation/hardhat-toolbox
-RUN npm install --save-dev @nomicfoundation/hardhat-ignition-ethers
+RUN npm install
 
 # Run the application as a non-root user.
 USER node
