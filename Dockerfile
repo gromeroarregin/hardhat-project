@@ -24,6 +24,7 @@ COPY . .
 # Leverage a bind mounts to package.json and package-lock.json to avoid having to copy them into
 # into this layer.
 RUN npm install
+RUN npm install --save-dev hardhat@2.24.0
 
 # Run the application as a non-root user.
 USER node
