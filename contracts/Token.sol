@@ -1,14 +1,13 @@
 pragma solidity ^0.8.0;
 
 contract Token {
-    string public name = "My Hardhat contract";
-    string public contract_type = "MFA contract";
-    string public owner;
-    string public aditional;
+    bytes32 public constant contract_type = "MFA contract"; //keccak256 es parte de solidity, transforma en bytes32
+    address public immutable owner;                                    //Se reciben como strings
+    address public immutable aditional;
     /**
      * Contract initialization.
      */
-    constructor(string memory dir_owner, string memory dir_ad) {
+    constructor(address dir_owner, address dir_ad) {
         owner = dir_owner;
         aditional = dir_ad;
     }
@@ -20,15 +19,15 @@ contract Token {
      * The `view` modifier indicates that it doesn't modify the contract's
      * state, which allows us to call it without executing a transaction.
      */
-    function contractType () external view returns (string memory) {
+    function contractType () external view returns (bytes32) {     //Pure no puede leer estados, variables o constantes
         return contract_type;
     }
 
-    function getDeployer () external view returns (string memory) {
+    function getDeployer () external view returns (address) {
         return owner;
     }
 
-    function getAditional () external view returns (string memory) {
+    function getAditional () external view returns (address) {
         return aditional;
     }
 }
