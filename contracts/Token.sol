@@ -19,16 +19,7 @@ contract Token {
      * The `view` modifier indicates that it doesn't modify the contract's
      * state, which allows us to call it without executing a transaction.
      */
-    function contractType () external view returns (bytes32) {     //Pure no puede leer estados, variables o constantes
-        return contract_type;
-    }
-
-    function getDeployer () external view returns (address) {
-        return owner;
-    }
-
-    function getAditional () external view returns (address) {
-        return aditional;
-    }
+    
+    //Getters generados automaticamente al ser public
 }
 

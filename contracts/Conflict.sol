@@ -1,7 +1,7 @@
 pragma solidity ^0.8.0;
 
 contract Conflict {
-    bytes32 public constant contract_type = keccak256("Another Contract"); //keccak256 es parte de solidity, transforma en bytes32
+    bytes32 public constant contract_type = "Another contract"; //keccak256 es parte de solidity, transforma en bytes32
     address public immutable owner;                                    //Se reciben como strings
     address public immutable aditional;
     /**
@@ -19,16 +19,5 @@ contract Conflict {
      * The `view` modifier indicates that it doesn't modify the contract's
      * state, which allows us to call it without executing a transaction.
      */
-    function contractType () external view returns (bytes32) {     //Pure no puede leer estados, variables o constantes
-        return contract_type;
-    }
-
-    function getDeployer () external view returns (address) {
-        return owner;
-    }
-
-    function getAditional () external view returns (address) {
-        return aditional;
-    }
 }
 

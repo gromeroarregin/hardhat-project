@@ -10,11 +10,11 @@ describe("Token contract", function () {
 
     const hardhatToken = await ethers.deployContract("Token", direcciones);
 
-    const dir_dueño = await hardhatToken.getDeployer();
-    const dir_ad = await hardhatToken.getAditional();
+    const dir_dueño = await hardhatToken.owner();
+    const dir_ad = await hardhatToken.aditional();
     console.log("Dueño=" + dir_dueño + "   Adicional=" + dir_ad);
 
-    const ctype = ethers.decodeBytes32String(await hardhatToken.contractType());
+    const ctype = ethers.decodeBytes32String(await hardhatToken.contract_type());
 
     console.log("Tipo de contracto = " + ctype);
 
